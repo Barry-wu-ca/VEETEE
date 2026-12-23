@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Terms of Use — VEETEE Legal</title>
+<meta name="description" content="VEETEE's commitment to transparency, data privacy, and ethical standards across our spatial computing and AI platforms. Privacy Policy (PIPEDA), Terms of Use, Cookie Policy, and Ethics Statement." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1e9be8; --blue-dark:#0f7cc4; --orange:#ffa31a; --orange-dark:#f28c00;
+    --ink:#16283a; --muted:#52657a; --purple:#3b2e7a;
+    --mint:#e9f6ef; --mint-soft:#eef7f1; --mint-line:#cfe8da; --green:#14532d; --green-2:#0d7a5c;
+    --bg:#ffffff; --bg-soft:#f6f9fb; --line:#e2ecf3; --radius:14px;
+    --shadow:0 10px 30px rgba(15,60,90,.12);
+    --card-shadow:0 4px 18px rgba(10,70,50,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Figtree","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);
+       padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top utility bar (site header, as on veeteetravel.com) ---------- */
+  .utility{background:var(--blue);color:#fff;font-weight:600;font-size:15px}
+  .utility .wrap{display:flex;justify-content:flex-end;align-items:stretch;gap:6px}
+  .utility a{display:flex;align-items:center;gap:7px;padding:12px 18px;min-height:44px}
+  .utility a:hover{background:rgba(255,255,255,.14)}
+  .utility .signup{background:var(--orange)}
+  .utility .signup:hover{background:var(--orange-dark)}
+  .utility svg{width:17px;height:17px;flex:none}
+  .utility .lang{position:relative;display:flex}
+  .lang-btn{background:none;border:0;color:#fff;font:inherit;font-weight:600;display:flex;align-items:center;
+            gap:7px;padding:12px 18px;min-height:44px}
+  .lang-btn:hover,.lang.open .lang-btn{background:rgba(255,255,255,.14)}
+  .lang-btn svg{width:17px;height:17px;transition:transform .15s}
+  .lang.open .lang-btn svg{transform:rotate(180deg)}
+  .lang-menu{position:absolute;top:100%;right:0;z-index:80;background:#fff;color:var(--ink);min-width:200px;
+             border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:var(--shadow);padding:6px;display:none}
+  .lang.open .lang-menu{display:block}
+  .lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;
+                    background:none;border:0;border-radius:9px;padding:12px 14px;min-height:44px;
+                    font-weight:600;font-size:15.5px;text-align:left;color:var(--ink)}
+  .lang-menu button:hover{background:var(--bg-soft);color:var(--blue-dark)}
+  .lang-menu .check{color:var(--blue-dark);font-weight:800;visibility:hidden}
+  .lang-menu button[aria-selected="true"]{color:var(--blue-dark)}
+  .lang-menu button[aria-selected="true"] .check{visibility:visible}
+
+  /* ---------- main nav (site header) ---------- */
+  .nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .nav .wrap{display:flex;align-items:center;gap:34px;min-height:72px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.14em;color:var(--purple);font-size:22px}
+  .logo svg{width:38px;height:30px}
+  .nav-links{display:flex;gap:30px;margin-left:auto;font-size:17px;font-weight:500;align-items:stretch}
+  .nav-links>a,.nav-item>a{padding:10px 2px;position:relative;display:flex;align-items:center}
+  .nav-links a:hover{color:var(--blue-dark)}
+  .nav-item{position:relative;display:flex;align-items:stretch}
+  .nav-item .drop{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%) translateY(4px);
+                  min-width:340px;max-width:min(400px,90vw);background:#fff;border:1px solid var(--line);
+                  border-radius:14px;box-shadow:var(--shadow);padding:8px;z-index:60;
+                  opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s}
+  .nav-item .drop::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+  .nav-item:hover .drop,.nav-item:focus-within .drop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  .nav-item .drop a{display:block;padding:11px 14px;border-radius:9px;font-size:15.5px;font-weight:500;line-height:1.4;color:var(--ink)}
+  .nav-item .drop a:hover{background:var(--bg-soft);color:var(--blue-dark)}
+  .nav-item.drop-right .drop{left:auto;right:-12px;transform:translateY(4px)}
+  .nav-item.drop-right:hover .drop,.nav-item.drop-right:focus-within .drop{transform:translateY(0)}
+  .burger{display:none;margin-left:auto;background:none;border:0;padding:10px;min-width:44px;min-height:44px}
+  .burger svg{width:28px;height:28px}
+
+  /* ---------- hero (light mint, as in the reference design) ---------- */
+  .hero{background:linear-gradient(180deg,#eaf6ef 0%,#f2faf4 100%);border-bottom:1px solid var(--mint-line)}
+  .hero .wrap{padding-top:52px;padding-bottom:56px}
+  .crumbs{display:flex;align-items:center;gap:10px;font-size:15.5px;color:var(--muted);margin:0 0 26px}
+  .crumbs a{display:inline-flex;align-items:center;min-height:36px}
+  .crumbs a:hover{color:var(--green-2);text-decoration:underline}
+  .crumbs .sep{color:#9db4a6}
+  .crumbs [aria-current]{color:var(--ink);font-weight:600}
+  .hero h1{margin:0 0 16px;font-size:clamp(36px,5vw,54px);line-height:1.12;font-weight:800;color:var(--green);letter-spacing:-.01em}
+  .hero .lead{margin:0;font-size:clamp(16.5px,2vw,19px);line-height:1.6;color:#33475c;max-width:860px}
+
+  /* ---------- layout: sticky sidebar + content ---------- */
+  .layout{display:grid;grid-template-columns:288px 1fr;gap:0;align-items:start}
+  .side{position:sticky;top:72px;padding:44px 36px 44px 0;border-right:1px solid var(--line);min-height:60vh}
+  .side h2{margin:0 0 18px;font-size:13.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2)}
+  .side nav{display:flex;flex-direction:column;gap:4px}
+  .side nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:48px;border-radius:10px;
+              font-size:16.5px;font-weight:500;color:var(--ink);position:relative}
+  .side nav a svg{width:20px;height:20px;flex:none;color:#5b7186}
+  .side nav a:hover{background:var(--bg-soft);color:var(--green)}
+  .side nav a.active{background:var(--mint);color:var(--green);font-weight:700}
+  .side nav a.active svg{color:var(--green-2)}
+  .side nav a.active::before{content:"";position:absolute;left:-2px;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--orange)}
+  .side .contact-card{margin-top:36px;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;background:#fff}
+  .side .contact-card b{display:block;font-size:16px;margin-bottom:10px}
+  .side .contact-card p{margin:0 0 6px;font-size:14.5px;line-height:1.65;color:var(--muted)}
+  .side .contact-card a.mail{display:inline-flex;align-items:center;min-height:36px;font-weight:700;color:var(--green-2);word-break:break-all}
+  .side .contact-card a.mail:hover{text-decoration:underline}
+
+  .content{padding:44px 0 72px 56px;min-width:0}
+  .welcome{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;margin-bottom:52px}
+  .welcome p{margin:0;font-size:17px;line-height:1.7;color:#2c4258}
+  .welcome .doc-ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--mint);
+                   color:var(--green-2);vertical-align:-8px;margin-right:10px}
+  .welcome .doc-ic svg{width:18px;height:18px}
+
+  .content h2.sec{margin:0 0 26px;font-size:clamp(26px,3.2vw,34px);font-weight:800;line-height:1.2}
+  .doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:60px}
+  .doc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--card-shadow);
+       padding:30px 30px 24px;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+  .doc:hover{border-color:var(--mint-line);box-shadow:0 10px 28px rgba(10,70,50,.10)}
+  .doc .ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px}
+  .doc .ic svg{width:30px;height:30px}
+  .doc.c-green .ic{background:#dcf2e4;color:var(--green-2)}
+  .doc.c-grey .ic{background:#e8edf1;color:#43586c}
+  .doc.c-blue .ic{background:#ddeffb;color:#1c6fb8}
+  .doc.c-purple .ic{background:#ece4fb;color:#6a3fc0}
+  .doc h3{margin:0 0 12px;font-size:22px;font-weight:800}
+  .doc .badge{align-self:flex-start;font-size:13.5px;font-weight:600;padding:5px 13px;border-radius:999px;margin-bottom:16px}
+  .doc.c-green .badge{background:#dcf2e4;color:var(--green)}
+  .doc.c-grey .badge{background:#e8edf1;color:#43586c}
+  .doc.c-blue .badge{background:#ddeffb;color:#175a94}
+  .doc.c-purple .badge{background:#ece4fb;color:#5b34a8}
+  .doc p{margin:0;color:var(--muted);font-size:16px;line-height:1.68}
+  .doc .foot{margin-top:auto;padding-top:22px}
+  .doc .foot a{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);
+               padding-top:18px;min-height:52px;font-weight:700;font-size:16px;color:var(--green-2)}
+  .doc .foot a .arr{color:var(--orange-dark);font-weight:800;transition:transform .15s}
+  .doc .foot a:hover{text-decoration:underline}
+  .doc .foot a:hover .arr{transform:translateX(4px)}
+
+  .inquiry{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px}
+  .inquiry h3{margin:0 0 12px;font-size:20px;font-weight:800}
+  .inquiry p{margin:0 0 14px;font-size:16px;line-height:1.7;color:#33475c}
+  .inquiry p:last-child{margin-bottom:0}
+  .inquiry b{color:var(--ink)}
+  .inquiry a.mail{font-weight:700;color:var(--green-2)}
+  .inquiry a.mail:hover{text-decoration:underline}
+  .inquiry .resp{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:var(--green)}
+  .inquiry .resp svg{width:18px;height:18px;color:var(--orange-dark);flex:none}
+
+  /* ---------- footer (site footer; legal links point to /legal/*) ---------- */
+  footer{padding:34px 0 40px;text-align:center;color:var(--muted);font-size:14px;background:#f3f6f8;border-top:1px solid var(--line)}
+  footer .links{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:14px;font-weight:600;letter-spacing:.05em}
+  footer .links a{padding:8px 18px;min-height:36px;display:inline-flex;align-items:center}
+  footer .links a+a{border-left:1px solid #d5e0e8}
+  footer .links a:hover{color:var(--blue-dark)}
+  footer .addr{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:0 16px;line-height:1.6}
+  footer .addr svg{width:16px;height:16px;flex:none;color:var(--blue-dark)}
+
+  /* ---------- design notes (review only) ---------- */
+  .notes{background:#fff8ec;border-top:2px dashed var(--orange);padding:44px 0 54px}
+  .notes h2{margin:0 0 6px;font-size:24px}
+  .notes .hint{color:var(--muted);margin:0 0 22px;line-height:1.6}
+  .notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .notes .box{background:#fff;border:1px solid #f3e2c2;border-radius:14px;padding:20px 22px}
+  .notes .box b{display:block;margin-bottom:10px;font-size:16px}
+  .notes ul{margin:0;padding-left:18px;color:#4c5a68;line-height:1.75;font-size:14.5px}
+  .notes code{background:#f3ead8;border-radius:5px;padding:1px 6px;font-size:13px}
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr}
+    .side{position:static;border-right:0;border-bottom:1px solid var(--line);padding:32px 0 8px;min-height:0}
+    .side nav{flex-direction:row;flex-wrap:wrap;gap:8px}
+    .side nav a{border:1px solid var(--line);padding:10px 16px;min-height:44px}
+    .side nav a.active{border-color:var(--mint-line)}
+    .side nav a.active::before{left:10px;right:10px;top:auto;bottom:-2px;width:auto;height:4px}
+    .side .contact-card{margin:22px 0 26px}
+    .content{padding:36px 0 60px}
+    .notes-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
+               gap:0;padding:8px 24px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+    .nav-links.open{display:flex}
+    .nav-links>a,.nav-item>a{padding:14px 2px;border-top:1px solid var(--line)}
+    .nav-item{flex-direction:column;align-items:stretch}
+    .nav-item .drop,.nav-item.drop-right .drop{position:static;transform:none;opacity:1;visibility:visible;
+      min-width:0;max-width:none;border:0;border-radius:0;box-shadow:none;padding:0 0 8px 16px}
+    .nav-item .drop::before{display:none}
+    .nav-item .drop a{padding:10px;font-size:15px;color:var(--muted);min-height:40px}
+    .burger{display:block}
+    .utility a{padding:12px}
+    .lang-btn{padding:12px}
+    .hero .wrap{padding-top:38px;padding-bottom:42px}
+    .doc-grid{grid-template-columns:1fr}
+    .welcome,.inquiry{padding:24px 22px}
+    footer .links a{padding:8px 10px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>.legal-doc h2{font-size:26px;margin:28px 0 10px}.legal-doc h3{font-size:20px;margin:22px 0 8px}.legal-doc p,.legal-doc li{font-size:16px;line-height:1.75}.legal-doc ul{padding-left:22px}</style></head>
+<body>
+
+<!-- utility bar: site header -->
+<div class="utility">
+  <div class="wrap">
+    <div class="lang" id="langBox">
+      <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <span id="langLabel">English</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language">
+        <button type="button" role="option" data-lang="en" aria-selected="true">English<span class="check" aria-hidden="true">✓</span></button>
+        <button type="button" role="option" data-lang="zh" aria-selected="false">简体中文<span class="check" aria-hidden="true">✓</span></button>
+        <button type="button" role="option" data-lang="fr" aria-selected="false">Français<span class="check" aria-hidden="true">✓</span></button>
+      </div>
+    </div>
+    <a href="https://veeteetravel.com/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span data-i18n="signin">Sign in</span></a>
+    <a href="https://veeteetravel.com/register" class="signup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span data-i18n="signup">Sign up</span></a>
+  </div>
+</div>
+
+<!-- main nav: site header (Legal is intentionally not in the top navigation) -->
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="https://veeteetravel.com/" aria-label="VEETEE home">
+      <svg viewBox="0 0 48 36" aria-hidden="true"><path d="M6 30V20a18 14 0 0 1 36 0v10" fill="none" stroke="#3b2e7a" stroke-width="5" stroke-linecap="round"/><rect x="2" y="20" width="11" height="13" rx="4" fill="#57b6f2"/><rect x="35" y="20" width="11" height="13" rx="4" fill="#57b6f2"/></svg>
+      VEETEE</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="https://veeteetravel.com/vr">VR</a>
+      <a href="https://veeteetravel.com/blog" data-i18n="nav_blog">Blog</a>
+      <a href="https://veeteetravel.com/trip" data-i18n="nav_trip">Trip</a>
+      <a href="https://veeteetravel.com/company" data-i18n="nav_company">Company</a>
+      <div class="nav-item drop-right">
+        <a href="https://veeteetravel.com/solutions/" aria-haspopup="true" data-i18n="nav_solution">Solutions ▾</a>
+        <div class="drop">
+          <a href="https://veeteetravel.com/solutions/" data-i18n="sol_overview">Solutions Overview</a>
+          <a href="https://veeteetravel.com/solutions/product-visualization/" data-i18n="sol_product">Product Visualization &amp; Interactive Demos</a>
+          <a href="https://veeteetravel.com/solutions/vr-training-maintenance/" data-i18n="sol_training">VR Training &amp; Maintenance</a>
+          <a href="https://veeteetravel.com/solutions/environmental-compliance-training/" data-i18n="sol_env">Environmental Compliance Training</a>
+          <a href="https://veeteetravel.com/solutions/dexterous-hand/" data-i18n="sol_hand">Featured Demo: Dexterous Hand</a>
+        </div>
+      </div>
+      <a href="https://veeteetravel.com/membership" data-i18n="nav_membership">Membership</a>
+      <a href="https://veeteetravel.com/faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- hero -->
+<div class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="https://veeteetravel.com/" data-i18n="crumb_home">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-i18n="crumb_legal">Legal</span>
+    </nav>
+    <h1>Terms of Use</h1>
+    <p class="lead" data-i18n="lead">Our commitment to transparency, data privacy, and ethical standards across our spatial computing and AI platforms.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="layout">
+
+    <!-- sticky sidebar -->
+    <aside class="side">
+      <h2 data-i18n="side_h">Legal &amp; Compliance Hub</h2>
+      <nav aria-label="Legal documents">
+        <a href="https://veeteetravel.com/legal" class="active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>
+          <span data-i18n="side_overview">Overview</span></a>
+        <a href="https://veeteetravel.com/legal/privacy-policy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.4-7 10.2-4-1.8-7-5.6-7-10.2V5.6Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg>
+          <span data-i18n="doc_privacy">Privacy Policy</span></a>
+        <a href="https://veeteetravel.com/legal/terms-of-use">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
+          <span data-i18n="doc_terms">Terms of Use</span></a>
+        <a href="https://veeteetravel.com/legal/cookie-policy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20.5 12.6A8.5 8.5 0 1 1 11.4 3.5a3.4 3.4 0 0 0 3.3 4.1 3.4 3.4 0 0 0 4 3.4c.7.1 1.3.7 1.8 1.6Z"/><circle cx="8.6" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="12.4" cy="15.4" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="11.6" r=".9" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="doc_cookie">Cookie Policy</span></a>
+        <a href="https://veeteetravel.com/legal/ethics-statement">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 4v13M6 20h12M12 4H5m7 0h7"/><path d="M5 7l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 7Zm14 0l-2.4 5a3.4 3.4 0 0 0 4.8 0L19 7Z"/><circle cx="12" cy="4" r="1.2"/></svg>
+          <span data-i18n="doc_ethics">Ethics Statement</span></a>
+      </nav>
+      <div class="contact-card">
+        <b data-i18n="side_contact_h">Privacy &amp; Compliance</b>
+        <p>VEETEE Virtual Travel Corporation<br>
+        30th Floor, 360 Main St<br>
+        <span data-i18n="side_addr">Winnipeg, MB, Canada, R3C 4G1</span></p>
+        <a class="mail" href="mailto:privacy@veeteetravel.com">privacy@veeteetravel.com</a>
+      </div>
+    </aside>
+
+    <!-- content -->
+    <div class="content"><article class="legal-doc"><h2>Terms of Use</h2>
+<p><strong>Effective Date:</strong> December 2026</p>
+<p><strong>Last Updated:</strong> December 2026</p>
+<p>Welcome to <strong>https://veeteetravel.com</strong> (the “<strong>Site</strong>”), operated by <strong>VEETEE Virtual Travel Corporation</strong> (“<strong>VEETEE</strong>,” “<strong>we</strong>,” “<strong>us</strong>,” or “<strong>our</strong>”). By accessing or using our Site, browser-based WebXR experiences, interactive 3D demos, or related services (collectively, the “<strong>Services</strong>”), you agree to be bound by these Terms of Use. If you do not agree, please do not use the Services.</p>
+<h3>1. Eligibility &amp; Account Responsibilities</h3>
+<ul>
+<li>You must be at least 13 years old (or the age of majority in your jurisdiction where required for paid subscriptions or enterprise agreements) to use the Services.</li>
+<li>If you create an account, you agree to provide accurate information, keep your login credentials confidential, and notify us promptly of any unauthorized access. You are responsible for all activity occurring under your account.</li>
+</ul>
+<h3>2. Acceptable Use</h3>
+<p>You agree not to:</p>
+<ul>
+<li>Use the Services for any unlawful, fraudulent, or harmful purpose;</li>
+<li>Attempt to reverse-engineer, scrape, copy, or extract source code, 3D models, rendering pipelines, or proprietary assets without our written permission;</li>
+<li>Interfere with the security, stability, or availability of the Site (including introducing malware, automated bots, or excessive load);</li>
+<li>Use our interactive content or AI-assisted features to generate misleading, infringing, or abusive material.</li>
+</ul>
+<h3>3. Intellectual Property Rights</h3>
+<p>All content and technology on the Site—including text, graphics, logos, 3D scenes, WebXR interactive demos (such as the Dexterous Hand demo), software code, and knowledge structures—are owned by VEETEE or its licensors and are protected by Canadian and international intellectual property laws.</p>
+<p>We grant you a limited, non-exclusive, non-transferable, revocable license to access and use the Services strictly for their intended personal or internal business evaluation purposes. No ownership rights are transferred to you.</p>
+<h3>4. Enterprise Projects, Paid Plans &amp; Separate Agreements</h3>
+<p>If you purchase a subscription plan or engage VEETEE for custom enterprise VR, digital twin, training, or visualization services, the scope of work, pricing, deliverables, and data-processing obligations will be governed by the applicable order form, Master Services Agreement (MSA), or Statement of Work (SOW). In the event of a conflict, those signed enterprise agreements will prevail over these general Terms of Use.</p>
+<h3>5. Third-Party Services &amp; Links</h3>
+<p>The Services may integrate with or link to third-party cloud platforms, XR hardware ecosystems, payment processors, or external websites. VEETEE does not control and is not responsible for the availability, accuracy, or practices of third-party services.</p>
+<h3>6. Disclaimers</h3>
+<p>The Services—including AI-assisted features, real-time translations, and VR training or simulation demos—are provided on an “<strong>as is</strong>” and “<strong>as available</strong>” basis without warranties of any kind, whether express or implied. While we strive for high visual and technical accuracy, browser-based interactive demos do not replace certified on-site safety instruction, regulatory inspection, or professional engineering judgment.</p>
+<h3>7. Limitation of Liability</h3>
+<p>To the maximum extent permitted by applicable law, VEETEE and its directors, employees, and partners shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits, data, or business opportunities arising from your use of or inability to use the Services. Our total aggregate liability for any claim relating to the Services shall not exceed the amount you paid to VEETEE in the twelve (12) months preceding the claim (or CAD $100 if you used only free Services).</p>
+<h3>8. Indemnification</h3>
+<p>You agree to indemnify and hold harmless VEETEE from any claims, liabilities, damages, and reasonable legal fees arising out of your breach of these Terms of Use or misuse of the Services.</p>
+<h3>9. Governing Law &amp; Jurisdiction</h3>
+<p>These Terms of Use are governed by the laws of the <strong>Province of Manitoba</strong> and the federal laws of <strong>Canada</strong> applicable therein, without regard to conflict-of-law principles. Any dispute shall be resolved exclusively in the courts located in Winnipeg, Manitoba.</p>
+<h3>10. Changes &amp; Contact</h3>
+<p>We may update these Terms of Use from time to time by posting a revised version at `/legal/terms-of-use`. Continued use of the Services after changes take effect constitutes acceptance.</p>
+<p>Questions regarding these Terms may be directed to:</p>
+<ul>
+<li><strong>VEETEE Virtual Travel Corporation</strong></li>
+<li><strong>Address:</strong> 30th Floor, 360 Main Street, Winnipeg, MB, Canada, R3C 4G1</li>
+<li><strong>Email:</strong> <a href="mailto:legal@veeteetravel.com">legal@veeteetravel.com</a></li>
+</ul></article></div>
+  </div>
+</main>
+
+<!-- footer: site footer, legal links now under /legal/* -->
+<footer>
+  <div class="links"><a href="https://veeteetravel.com/legal/terms-of-use" data-i18n="f_terms">TERMS OF USE</a><a href="https://veeteetravel.com/legal/cookie-policy" data-i18n="f_cookie">COOKIE POLICY</a><a href="https://veeteetravel.com/legal/privacy-policy" data-i18n="f_privacy">PRIVACY NOTICE</a><a href="https://veeteetravel.com/legal/ethics-statement" data-i18n="f_ethics">ETHICS STATEMENT</a></div>
+  <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>30TH FLOOR, 360 MAIN STREET, WINNIPEG, MB, CANADA, R3C 4G1</span><span aria-hidden="true">·</span><span data-i18n="f_copy">© 2026 VEETEE Virtual Travel Corporation. All Rights Reserved.</span></div>
+</footer>
+
+<!-- design notes: review only, not part of the live page -->
+<aside class="notes" lang="zh-CN">
+  <div class="wrap">
+    <h2>设计说明（评审用，上站时删除本节）</h2>
+    <p class="hint">Legal 法律与合规中心二级首页设计稿 · 按你给的 Gemini 设计图做：浅薄荷绿 Hero + 左侧 sticky 侧边栏 + 右侧文件卡片网格，保留原亮橙色作强调（Sign up 按钮、侧边栏高亮竖条、卡片箭头）。页眉页脚套用 veeteetravel.com 整站页眉页脚（蓝顶栏三语下拉 + Sign in / Sign up、主导航 Solutions 悬停下拉、页脚四条政策链接与 Winnipeg 地址版权行），全部官网绝对链接；页脚四链接已按新规划指向 <code>/legal/*</code>。英文文案照设计图；简体中文 / Français 为自然翻译，顶栏同页即时切换。图标全部 SVG，无照片依赖。</p>
+    <div class="notes-grid">
+      <div class="box"><b>页面结构（照设计图自上而下）</b><ul>
+        <li>Hero：面包屑 Home / Legal、标题 Legal &amp; Compliance Hub、副标一句</li>
+        <li>左侧 sticky 侧边栏：Overview 高亮 + Privacy Policy / Terms of Use / Cookie Policy / Ethics Statement，下接 Privacy &amp; Compliance 联系卡（Winnipeg 地址 + privacy@veeteetravel.com）</li>
+        <li>右侧：Welcome 介绍卡 → Documents &amp; Policies 四卡（图标、彩色徽标、简介、Read → 链接）→ Contact &amp; Inquiries 卡（30 天内回复）</li>
+        <li>Legal 不进顶部主导航，符合 Gemini 建议；手机上侧边栏变横向 chip 行、四卡单列</li></ul></div>
+      <div class="box"><b>链接占位（子页内容你后续给）</b><ul>
+        <li><code>/legal/privacy-policy</code> — Privacy Policy（PIPEDA）</li>
+        <li><code>/legal/terms-of-use</code> — Terms of Use</li>
+        <li><code>/legal/cookie-policy</code> — Cookie Policy</li>
+        <li><code>/legal/ethics-statement</code> — Ethics Statement</li>
+        <li>侧边栏、卡片 Read、页脚四链接都已指向以上路径；子页上线前点过去会 404，属预期占位</li></ul></div>
+      <div class="box"><b>待你确认 / 上站前要换的</b><ul>
+        <li>四个子页面正文你后续给；给齐后按同版式做子页（左侧目录切换 + 面包屑 Home / Legal / …）</li>
+        <li>卡片暂未放「最近更新日期」——等子页定稿日期确定后再加，避免写假日期</li>
+        <li>简体中文 / Français 为示意译文，上站前请母语审校；法律文本建议过加拿大律师</li>
+        <li>上站路径 <code>/legal/index.html</code>，独立静态页；官网导航改动时本页页眉页脚需同步</li></ul></div>
+    </div>
+  </div>
+</aside>
+
+<script>
+/* mobile nav */
+var burger=document.getElementById("burger"),links=document.getElementById("navLinks");
+burger.addEventListener("click",function(){
+  var open=links.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open);
+});
+
+/* ---------- trilingual switch: English / 简体中文 / Français (same as veeteetravel.com) ---------- */
+var I18N={
+zh:{
+ signin:"登录",signup:"注册",nav_blog:"博客",nav_trip:"旅行",nav_company:"公司",nav_solution:"解决方案 ▾",
+ sol_overview:"解决方案总览",sol_product:"产品可视化与交互演示",sol_training:"VR 培训与维护",
+ sol_env:"环境合规培训",sol_hand:"精选演示：灵巧手",nav_membership:"会员",nav_faq:"常见问题",
+ crumb_home:"首页",crumb_legal:"法律与合规",
+ h1:"法律与合规中心",
+ lead:"我们对透明度、数据隐私与道德标准的承诺，贯穿我们的空间计算与 AI 平台。",
+ side_h:"法律与合规中心",side_overview:"总览",
+ doc_privacy:"隐私政策",doc_terms:"使用条款",doc_cookie:"Cookie 政策",doc_ethics:"道德声明",
+ side_contact_h:"隐私与合规",side_addr:"加拿大曼尼托巴省温尼伯市，R3C 4G1",
+ welcome:"欢迎来到 VEETEE 法律与合规中心。我们致力于在所构建的一切中确保信任、诚信与法规合规——从 WebXR 虚拟旅行体验，到企业级 3D 数字孪生与空间 AI 解决方案。在这里，你可以查阅我们的正式协议、政策与指引。",
+ docs_h:"文件与政策",
+ badge_privacy:"符合 PIPEDA",badge_terms:"用户协议",badge_cookie:"追踪与偏好",badge_ethics:"负责任 AI 与 WebXR",
+ desc_privacy:"了解我们如何依照加拿大《个人信息保护与电子文件法》（PIPEDA）收集、使用和保护个人信息。",
+ desc_terms:"规范你访问 VEETEE 网站、WebXR 演示与交互服务的规则、责任、知识产权与条款。",
+ desc_cookie:"说明我们如何使用必要、功能与性能类 Cookie，以维持网站性能并尊重用户偏好。",
+ desc_ethics:"指导我们负责任 AI 开发、数据管理、空间仿真安全与文化尊重的原则。",
+ read_privacy:"阅读隐私政策",read_terms:"阅读使用条款",read_cookie:"阅读 Cookie 政策",read_ethics:"阅读道德声明",
+ contact_h:"联系与咨询",inquiry_h:"需要法律或隐私方面的协助？",
+ inquiry_p:"如你对我们的条款、数据处理有疑问，或需要依据 PIPEDA 提交书面请求，请联系我们的隐私与合规负责人。",
+ inquiry_email:"邮箱：",inquiry_addr:"地址：",inquiry_addr_v:"加拿大曼尼托巴省温尼伯市 Main Street 360 号 30 楼，R3C 4G1",
+ inquiry_resp:"30 天内回复。",
+ f_terms:"使用条款",f_cookie:"COOKIE 政策",f_privacy:"隐私声明",f_ethics:"道德声明",
+ f_copy:"© 2026 VEETEE Virtual Travel Corporation 版权所有。"
+},
+fr:{
+ signin:"Se connecter",signup:"S'inscrire",nav_blog:"Blog",nav_trip:"Voyage",nav_company:"Entreprise",nav_solution:"Solutions ▾",
+ sol_overview:"Aperçu des solutions",sol_product:"Visualisation de produits et démos interactives",sol_training:"Formation et maintenance en RV",
+ sol_env:"Formation en conformité environnementale",sol_hand:"Démo vedette : main dextre",nav_membership:"Adhésion",nav_faq:"FAQ",
+ crumb_home:"Accueil",crumb_legal:"Mentions légales",
+ h1:"Centre juridique et de conformité",
+ lead:"Notre engagement envers la transparence, la protection des données et les normes éthiques dans l'ensemble de nos plateformes d'informatique spatiale et d'IA.",
+ side_h:"Centre juridique et de conformité",side_overview:"Aperçu",
+ doc_privacy:"Politique de confidentialité",doc_terms:"Conditions d'utilisation",doc_cookie:"Politique relative aux témoins",doc_ethics:"Déclaration d'éthique",
+ side_contact_h:"Confidentialité et conformité",side_addr:"Winnipeg (Manitoba), Canada, R3C 4G1",
+ welcome:"Bienvenue au Centre juridique et de conformité de VEETEE. Nous veillons à la confiance, à l'intégrité et à la conformité réglementaire dans tout ce que nous créons — de nos expériences de voyage virtuel WebXR à nos solutions d'entreprise de jumeaux numériques 3D et d'IA spatiale. Vous trouverez ici nos ententes, politiques et lignes directrices officielles.",
+ docs_h:"Documents et politiques",
+ badge_privacy:"Conforme à la LPRPDE",badge_terms:"Entente d'utilisation",badge_cookie:"Suivi et préférences",badge_ethics:"IA responsable et WebXR",
+ desc_privacy:"Découvrez comment nous recueillons, utilisons et protégeons les renseignements personnels conformément à la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) du Canada.",
+ desc_terms:"Les règles, responsabilités, droits de propriété intellectuelle et conditions régissant votre accès au site, aux démos WebXR et aux services interactifs de VEETEE.",
+ desc_cookie:"Détails sur notre utilisation des témoins essentiels, fonctionnels et de performance pour maintenir le rendement du site et respecter vos préférences.",
+ desc_ethics:"Nos principes pour un développement responsable de l'IA, la gestion des données, la sécurité des simulations spatiales et le respect des cultures.",
+ read_privacy:"Lire la politique de confidentialité",read_terms:"Lire les conditions d'utilisation",read_cookie:"Lire la politique relative aux témoins",read_ethics:"Lire la déclaration d'éthique",
+ contact_h:"Contact et demandes",inquiry_h:"Besoin d'aide juridique ou en matière de confidentialité ?",
+ inquiry_p:"Si vous avez des questions sur nos conditions ou nos pratiques en matière de données, ou si vous devez présenter une demande écrite en vertu de la LPRPDE, veuillez communiquer avec notre responsable de la confidentialité et de la conformité.",
+ inquiry_email:"Courriel :",inquiry_addr:"Adresse :",inquiry_addr_v:"30e étage, 360, rue Main, Winnipeg (Manitoba), Canada, R3C 4G1",
+ inquiry_resp:"Réponse dans un délai de 30 jours.",
+ f_terms:"CONDITIONS D'UTILISATION",f_cookie:"POLITIQUE RELATIVE AUX TÉMOINS",f_privacy:"AVIS DE CONFIDENTIALITÉ",f_ethics:"DÉCLARATION D'ÉTHIQUE",
+ f_copy:"© 2026 VEETEE Virtual Travel Corporation. Tous droits réservés."
+}
+};
+var EN={};
+document.querySelectorAll("[data-i18n]").forEach(function(el){EN[el.getAttribute("data-i18n")]=el.innerHTML;});
+var langBox=document.getElementById("langBox"),langBtn=document.getElementById("langBtn"),langLabel=document.getElementById("langLabel");
+var LANG_NAMES={en:"English",zh:"简体中文",fr:"Français"};
+function setLang(lang){
+  var dict=(lang==="en")?EN:I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");
+    if(dict[k]!=null)el.innerHTML=dict[k];
+  });
+  langLabel.textContent=LANG_NAMES[lang];
+  document.documentElement.lang=(lang==="zh")?"zh-CN":lang;
+  document.querySelectorAll("#langMenu button").forEach(function(b){
+    b.setAttribute("aria-selected",b.getAttribute("data-lang")===lang?"true":"false");
+  });
+  langBox.classList.remove("open");
+  langBtn.setAttribute("aria-expanded","false");
+}
+langBtn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var open=langBox.classList.toggle("open");
+  langBtn.setAttribute("aria-expanded",open);
+});
+document.querySelectorAll("#langMenu button").forEach(function(b){
+  b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});
+});
+document.addEventListener("click",function(e){
+  if(!langBox.contains(e.target)){langBox.classList.remove("open");langBtn.setAttribute("aria-expanded","false");}
+});
+</script>
+</body>
+</html>
