@@ -58,11 +58,23 @@
   .nav .wrap{display:flex;align-items:center;gap:34px;min-height:72px}
   .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.14em;color:var(--purple);font-size:22px}
   .logo svg{width:38px;height:30px}
-  .nav-links{display:flex;gap:30px;margin-left:auto;font-size:17px;font-weight:500}
-  .nav-links a{padding:10px 2px;position:relative}
+  .nav-links{display:flex;gap:30px;margin-left:auto;font-size:17px;font-weight:500;align-items:stretch}
+  .nav-links>a,.nav-item>a{padding:10px 2px;position:relative;display:flex;align-items:center}
   .nav-links a:hover{color:var(--blue-dark)}
   .nav-links a.active{color:var(--blue-dark);font-weight:700}
-  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:3px;background:var(--orange)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;border-radius:3px;background:var(--orange)}
+  /* nav dropdowns (same as veeteetravel.com: Trip / Solution) */
+  .nav-item{position:relative;display:flex;align-items:stretch}
+  .nav-item .drop{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%) translateY(4px);
+                  min-width:340px;max-width:min(400px,90vw);background:#fff;border:1px solid var(--line);
+                  border-radius:14px;box-shadow:var(--shadow);padding:8px;z-index:60;
+                  opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s}
+  .nav-item .drop::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+  .nav-item:hover .drop,.nav-item:focus-within .drop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  .nav-item .drop a{display:block;padding:11px 14px;border-radius:9px;font-size:15.5px;font-weight:500;line-height:1.4;color:var(--ink)}
+  .nav-item .drop a:hover{background:var(--bg-soft);color:var(--blue-dark)}
+  .nav-item.drop-right .drop{left:auto;right:-12px;transform:translateY(4px)}
+  .nav-item.drop-right:hover .drop,.nav-item.drop-right:focus-within .drop{transform:translateY(0)}
   .burger{display:none;margin-left:auto;background:none;border:0;padding:10px}
   .burger svg{width:28px;height:28px}
 
@@ -208,6 +220,8 @@
   footer .links a{padding:8px 18px;min-height:36px;display:inline-flex;align-items:center}
   footer .links a+a{border-left:1px solid var(--line)}
   footer .links a:hover{color:var(--blue-dark)}
+  footer .addr{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:0 16px;line-height:1.6}
+  footer .addr svg{width:16px;height:16px;flex:none;color:var(--blue-dark)}
 
   /* ---------- design notes (review only) ---------- */
   .notes{background:#fff8ec;border-top:2px dashed var(--orange);padding:44px 0 54px}
@@ -248,7 +262,13 @@
     .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
                gap:0;padding:8px 24px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
     .nav-links.open{display:flex}
-    .nav-links a{padding:14px 2px;border-top:1px solid var(--line)}
+    .nav-links>a,.nav-item>a{padding:14px 2px;border-top:1px solid var(--line)}
+    .nav-item{flex-direction:column;align-items:stretch}
+    .nav-links a.active::after{left:0;right:auto;width:34px;bottom:6px}
+    .nav-item .drop,.nav-item.drop-right .drop{position:static;transform:none;opacity:1;visibility:visible;
+      min-width:0;max-width:none;border:0;border-radius:0;box-shadow:none;padding:0 0 8px 16px}
+    .nav-item .drop::before{display:none}
+    .nav-item .drop a{padding:9px 10px;font-size:15px;color:var(--muted)}
     .burger{display:block}
     .utility a{padding:12px 12px}
     .hero h1{margin-top:56px}
@@ -279,23 +299,44 @@
         <button type="button" role="option" data-lang="fr" aria-selected="false">Français<span class="check" aria-hidden="true">✓</span></button>
       </div>
     </div>
-    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Sign in</a>
-    <a href="#" class="signup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Sign up</a>
+    <a href="https://veeteetravel.com/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Sign in</a>
+    <a href="https://veeteetravel.com/register" class="signup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Sign up</a>
   </div>
 </div>
 
 <!-- nav -->
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="https://veeteetravel.com" aria-label="VEETEE home">
+    <a class="logo" href="https://veeteetravel.com/" aria-label="VEETEE home">
       <svg viewBox="0 0 48 36" aria-hidden="true"><path d="M6 30V20a18 14 0 0 1 36 0v10" fill="none" stroke="#3b2e7a" stroke-width="5" stroke-linecap="round"/><rect x="2" y="20" width="11" height="13" rx="4" fill="#57b6f2"/><rect x="35" y="20" width="11" height="13" rx="4" fill="#57b6f2"/></svg>
       VEETEE</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="#">VR</a><a href="#">Blog</a><a href="#" class="active" aria-current="page">Trip</a>
-      <a href="#">Company</a><a href="#">Solution ▾</a><a href="#membership">Membership</a><a href="#faq">FAQ</a>
+      <a href="https://veeteetravel.com/vr">VR</a>
+      <a href="https://veeteetravel.com/blog">Blog</a>
+      <div class="nav-item">
+        <a href="https://veeteetravel.com/trip" class="active" aria-current="page" aria-haspopup="true">Trip</a>
+        <div class="drop">
+          <a href="https://veeteetravel.com/trip/bbe207a9f35639d08f84b949096631a9">OHM Study Camp at Toronto, ON, Canada</a>
+          <a href="https://veeteetravel.com/trip/c06821ff661f099a6071c9d744e921c8">6-Day Series of Footprints of Milarepa</a>
+          <a href="https://veeteetravel.com/trip/23abfaba9c7bef20af314644da00803b">Milarepa Cave &amp; Rhododendron Blossom Season Tour</a>
+        </div>
+      </div>
+      <a href="https://veeteetravel.com/company">Company</a>
+      <div class="nav-item drop-right">
+        <a href="https://veeteetravel.com/solutions/" aria-haspopup="true">Solution ▾</a>
+        <div class="drop">
+          <a href="https://veeteetravel.com/solutions/">Solutions Overview</a>
+          <a href="https://veeteetravel.com/solutions/product-visualization/">Product Visualization &amp; Interactive Demos</a>
+          <a href="https://veeteetravel.com/solutions/vr-training-maintenance/">VR Training &amp; Maintenance</a>
+          <a href="https://veeteetravel.com/solutions/environmental-compliance-training/">Environmental Compliance Training</a>
+          <a href="https://veeteetravel.com/solutions/dexterous-hand/">Featured Demo: Dexterous Hand</a>
+        </div>
+      </div>
+      <a href="https://veeteetravel.com/membership">Membership</a>
+      <a href="https://veeteetravel.com/faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -557,8 +598,8 @@
 </div>
 
 <footer>
-  <div class="links"><a href="#">TERMS OF USE</a><a href="#">COOKIE POLICY</a><a href="#">PRIVACY NOTICE</a><a href="#">ETHICS STATEMENT</a></div>
-  <div>30TH FLOOR, 360 MAIN STREET, WINNIPEG, MB, CANADA, R3C 4G1 &nbsp;·&nbsp; © 2026 VEETEE Virtual Travel Corporation All Rights Reserved.</div>
+  <div class="links"><a href="https://veeteetravel.com/terms-of-use">TERMS OF USE</a><a href="https://veeteetravel.com/cookie-policy">COOKIE POLICY</a><a href="https://veeteetravel.com/privacy-notice">PRIVACY NOTICE</a><a href="https://veeteetravel.com/ethics-statement">ETHICS STATEMENT</a></div>
+  <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>30TH FLOOR, 360 MAIN STREET, WINNIPEG, MB, CANADA, R3C 4G1</span><span aria-hidden="true">·</span><span>© 2026 VEETEE Virtual Travel Corporation All Rights Reserved.</span></div>
 </footer>
 
 <!-- design notes: review only, not part of the live page -->
@@ -568,22 +609,22 @@
     <p class="hint">Trip 二级首页设计稿 v1 · 沿用现站 veeteetravel.com 的视觉语言；顶栏三语切换与官网首页一致（English / 简体中文 / Français，同页即时切换，默认 English），页面文案为三语示意。</p>
     <div class="notes-grid">
       <div class="box"><b>页面结构（自上而下）</b><ul>
-        <li>顶栏 + 主导航与现站完全一致，Trip 高亮橙色下划线，标明当前位置</li>
+        <li>页眉与全站一致：蓝顶栏（语言下拉 + Sign in / Sign up）+ 主导航（logo、VR、Blog、Trip、Company、Solution、Membership、FAQ），Trip 高亮并悬停下拉三条行程，Solution 悬停下拉五条，均为官网真实链接</li>
         <li>Hero：全幅风景图 + 搜索框（目的地 / 主题 / 时长）+ 热门词，二级页先帮用户找行程</li>
         <li>四项卖点条 → 精选行程卡（可筛选、搜索、点开看路线）</li>
         <li>玩法三步 → 按主题浏览 → 本周行程横幅 → 免费/会员对比 → FAQ → 注册 CTA</li>
-        <li>页脚与现站一致（条款链接、Winnipeg 地址、版权）</li></ul></div>
+        <li>页脚与全站一致：白底居中，TERMS OF USE / COOKIE POLICY / PRIVACY NOTICE / ETHICS STATEMENT 真实链接，下行定位图标 + Winnipeg 地址 + 版权，无社交图标</li></ul></div>
       <div class="box"><b>与现站的呼应</b><ul>
         <li>品牌蓝顶栏、橙色 Sign up / 主按钮、紫色 VEETEE 字标</li>
         <li>Hero 上的青色 AR 热点与「地点 // 360°」标签，借用现站首页轮播的识别元素</li>
         <li>结尾 CTA 复用现站口号 “Find your inspiration / Start for free”</li>
         <li>目的地取现站轮播已出现的 Niagara、Vancouver、Toronto、Cotswolds，再加 Banff、Kyoto、Québec</li></ul></div>
       <div class="box"><b>待你确认 / 上站前要换的</b><ul>
-        <li>精选行程前三张为官网 Company 下拉菜单的真实内容（OHM Study Camp at Toronto、6-Day Series of Footprints of Milarepa、Milarepa Cave &amp; Rhododendron Blossom Season Tour），标题原文照抄，标题与 Preview trip 按钮已链接到官网对应行程页面；其余行程名称、时长、站点数、免费/会员划分仍为示意，需换真实 Trip 数据</li>
+        <li>精选行程前三张为官网 Trip 下拉菜单的真实内容（OHM Study Camp at Toronto、6-Day Series of Footprints of Milarepa、Milarepa Cave &amp; Rhododendron Blossom Season Tour），标题原文照抄，标题与 Preview trip 按钮已链接到官网对应行程页面；其余行程名称、时长、站点数、免费/会员划分仍为示意，需换真实 Trip 数据</li>
         <li>图片为设计示意素材，上站须换 VEETEE 自有或已授权图片；玩法区头显图已换为 Meta Quest 3 混合现实 XR 头显（非旧式 VR 头显），人物合成于班夫 Moraine Lake 湖边岩石前景上（非室内场景，脚下有落脚点）；头显人物源自 Meta 官方新闻图示意，上站前须确认授权或换已授权素材</li>
         <li>搜索与筛选目前只过滤本页卡片，接后端后改为查行程库</li>
         <li>三语文案（简体中文 / Français）为示意译文，三条真实行程标题保留英文原文；上站前请母语审校。会员价格是否直接标价，请你定</li>
-        <li>Sign in / Sign up / 各导航链接待接真实地址</li></ul></div>
+        <li>页眉页脚链接已全部接官网真实地址（Sign in / Sign up、主导航及 Trip / Solution 下拉、页脚四条），不再用 # 占位；正文 CTA 按钮链接上站时再接</li></ul></div>
     </div>
   </div>
 </aside>
@@ -718,6 +759,9 @@ window.__lang="en";
 var I18N={
 zh:{
 "Sign in":"登录","Sign up":"注册","Blog":"博客","Trip":"旅行","Company":"公司","Solution ▾":"解决方案 ▾",
+"Solutions Overview":"解决方案总览","Product Visualization & Interactive Demos":"产品可视化与交互演示",
+"VR Training & Maintenance":"VR 培训与维护","Environmental Compliance Training":"环境合规培训",
+"Featured Demo: Dexterous Hand":"精选演示：灵巧手",
 "Membership":"会员","FAQ":"常见问题","Home":"首页",
 "MORAINE LAKE //":"梦莲湖 //","Banff National Park · Audio guide available":"班夫国家公园 · 提供语音导览",
 "Travel the world, from wherever you are.":"足不出户，环游世界。",
@@ -786,11 +830,16 @@ zh:{
 "Find your inspiration":"寻找你的灵感",
 "Join the VEETEE community and enjoy virtual tourism all over the world. Your first trip is on us.":"加入 VEETEE 社区，享受遍布全球的虚拟旅游。你的第一段行程由我们请客。",
 "Explore trips":"探索行程","TERMS OF USE":"使用条款","COOKIE POLICY":"Cookie 政策","PRIVACY NOTICE":"隐私声明","ETHICS STATEMENT":"道德声明",
+"© 2026 VEETEE Virtual Travel Corporation All Rights Reserved.":"© 2026 VEETEE Virtual Travel Corporation 版权所有。",
 "30TH FLOOR, 360 MAIN STREET, WINNIPEG, MB, CANADA, R3C 4G1  ·  © 2026 VEETEE Virtual Travel Corporation All Rights Reserved.":"30TH FLOOR, 360 MAIN STREET, WINNIPEG, MB, CANADA, R3C 4G1 · © 2026 VEETEE Virtual Travel Corporation 版权所有。",
 "Route highlights":"路线亮点","Start free preview":"开始免费预览","Back to trips":"返回行程列表"
 },
 fr:{
+"Sign in":"Se connecter","Sign up":"S'inscrire",
 "Trip":"Voyage","Company":"Entreprise","Solution ▾":"Solutions ▾","Membership":"Adhésion","Home":"Accueil",
+"Solutions Overview":"Aperçu des solutions","Product Visualization & Interactive Demos":"Visualisation de produits et démos interactives",
+"VR Training & Maintenance":"Formation et maintenance en VR","Environmental Compliance Training":"Formation à la conformité environnementale",
+"Featured Demo: Dexterous Hand":"Démo à la une : main dextre",
 "MORAINE LAKE //":"LAC MORAINE //","Banff National Park · Audio guide available":"Parc national de Banff · Guide audio disponible",
 "Travel the world, from wherever you are.":"Voyagez dans le monde entier, où que vous soyez.",
 "Step into guided virtual trips — real places in 360°, with stories at every stop. No flights, no jet lag, just the journey.":"Partez pour des voyages virtuels guidés — des lieux réels en 360°, avec des histoires à chaque étape. Ni avion, ni décalage horaire, juste le voyage.",
@@ -856,6 +905,7 @@ fr:{
 "Find your inspiration":"Trouvez votre inspiration",
 "Join the VEETEE community and enjoy virtual tourism all over the world. Your first trip is on us.":"Rejoignez la communauté VEETEE et profitez du tourisme virtuel dans le monde entier. Votre premier voyage est offert.",
 "Explore trips":"Explorer les voyages","TERMS OF USE":"CONDITIONS D'UTILISATION","COOKIE POLICY":"POLITIQUE RELATIVE AUX COOKIES","PRIVACY NOTICE":"AVIS DE CONFIDENTIALITÉ","ETHICS STATEMENT":"DÉCLARATION D'ÉTHIQUE",
+"© 2026 VEETEE Virtual Travel Corporation All Rights Reserved.":"© 2026 VEETEE Virtual Travel Corporation Tous droits réservés.",
 "30TH FLOOR, 360 MAIN STREET, WINNIPEG, MB, CANADA, R3C 4G1  ·  © 2026 VEETEE Virtual Travel Corporation All Rights Reserved.":"30TH FLOOR, 360 MAIN STREET, WINNIPEG, MB, CANADA, R3C 4G1 · © 2026 VEETEE Virtual Travel Corporation Tous droits réservés.",
 "Route highlights":"Points forts de l'itinéraire","Start free preview":"Commencer l'aperçu gratuit","Back to trips":"Retour aux voyages"
 }};
