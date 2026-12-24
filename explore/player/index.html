@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moraine Lake 3D Preview | VEETEE Explore</title>
+  <meta name="description" content="Explore a 3D concept preview of Moraine Lake and the Valley of the Ten Peaks in Banff National Park, Alberta.">
+  <link rel="canonical" href="https://veeteetravel.com/explore/moraine-lake">
+  <link rel="stylesheet" href="/explore/player/player.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TouristAttraction","name":"Moraine Lake","url":"https://veeteetravel.com/explore/moraine-lake","description":"Interactive 3D concept preview of Moraine Lake in Banff National Park, Alberta.","containedInPlace":{"@type":"Place","name":"Banff National Park"}}
+  </script>
+  <script type="importmap">
+    {"imports":{"three":"/explore/player/vendor/three.module.js","three/addons/":"/explore/player/vendor/","@sparkjsdev/spark":"/explore/player/vendor/spark.module.min.js"}}
+  </script>
+  <script type="module" src="/explore/player/player.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">VEETEE</a>
+    <a class="back" href="/explore" data-text="explore">Explore</a>
+    <label><span class="sr-only">Language / Langue / 语言</span>
+      <select id="language"><option value="en">English</option><option value="fr">Français</option><option value="zh">简体中文</option></select>
+    </label>
+    <div class="account" id="account" aria-live="polite">
+      <a href="/login" data-text="signIn">Sign in</a><a href="/register" data-text="signUp">Sign up</a>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="place" data-text="place">Banff National Park · Alberta</p>
+      <h1 data-text="title">Moraine Lake</h1>
+      <p data-text="description">Look across the lake toward the Valley of the Ten Peaks.</p>
+    </div>
+    <section class="viewer" aria-label="Moraine Lake 3D viewer">
+      <div id="scene" tabindex="0" aria-describedby="scene-help"></div>
+      <p class="concept" data-text="concept">3D concept preview</p>
+      <span id="scene-help" class="scene-help" data-text="controls">Drag or use arrow keys to look around. Pinch or scroll to zoom.</span>
+      <button class="motion" id="motion" hidden data-text="motion">Motion controls</button>
+      <p id="scene-warning" class="scene-warning" hidden data-text="webgl">The 3D view needs a WebGL-enabled browser.</p>
+    </section>
+    <div class="tools" role="group" aria-label="Scene tools">
+      <button data-tool="save"><span class="lock" aria-hidden="true">🔒</span><span data-text="save">Save Viewpoint</span></button>
+      <button data-tool="guide"><span class="lock" aria-hidden="true">🔒</span><span data-text="guide">AI Audio Guide</span></button>
+      <button data-tool="hd"><span class="lock" aria-hidden="true">🔒</span><span data-text="hd">HD 3DGS</span></button>
+      <button data-tool="offline"><span class="lock" aria-hidden="true">🔒</span><span data-text="offline">Offline Pack</span></button>
+      <button data-tool="headset"><span class="lock" aria-hidden="true">🔒</span><span data-text="headset">Cast to Headset</span></button>
+    </div>
+    <p id="notice" class="notice" aria-live="polite"></p>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <h2 id="panel-title"></h2>
+    <p id="panel-copy"></p>
+    <audio id="guide-audio" controls hidden preload="none"></audio>
+    <div class="actions">
+      <a id="primary" class="primary" href="/register"></a>
+      <a id="secondary" href="/login" hidden></a>
+      <button type="button" id="dismiss"></button>
+    </div>
+  </dialog>
+</body>
+</html>
