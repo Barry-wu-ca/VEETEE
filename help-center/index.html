@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Help Center — VEETEE Virtual Travel</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#17233b; --muted:#5b6b82; --faint:#8a94a6;
+  --green:#0b3d2e; --green2:#0e4d39; --mint:#e6f4ec; --mint2:#d9efe2;
+  --line:#dfe6ee; --bluebar:#eef3f8; --accent:#2563eb;
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* top utility bar */
+.topbar{background:var(--bluebar);font-size:14px;color:#334155}
+.topbar .wrap{display:flex;justify-content:flex-end;align-items:center;gap:22px;min-height:44px}
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:6px;min-height:36px;padding:6px 4px}
+.lang-menu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(15,35,60,.14);min-width:150px;padding:6px;display:none;z-index:60}
+.lang.open .lang-menu{display:block}
+.lang-menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:7px;min-height:40px}
+.lang-menu button:hover,.lang-menu button[aria-checked="true"]{background:var(--mint)}
+.signin{min-height:36px;display:inline-flex;align-items:center;padding:6px 2px}
+.signup{border:1px solid #b9c6d6;background:#fff;border-radius:8px;padding:7px 16px;min-height:36px;display:inline-flex;align-items:center}
+.signup:hover{border-color:var(--green)}
+
+/* header */
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+header.site .wrap{display:flex;align-items:center;gap:28px;min-height:84px}
+.logo{display:flex;align-items:center;flex:0 0 auto}
+.logo img{height:56px;width:auto;display:block}
+nav.main{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:15.5px;font-weight:550}
+nav.main>a,nav.main .drop>button{min-height:44px;display:inline-flex;align-items:center;gap:5px;padding:8px 2px;white-space:nowrap}
+nav.main a:hover,nav.main .drop>button:hover{color:var(--green2)}
+nav.main a.current{color:var(--green2);box-shadow:inset 0 -3px 0 var(--green2)}
+.drop{position:relative}
+.drop-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(15,35,60,.15);min-width:300px;padding:8px;display:none}
+.drop:hover .drop-menu,.drop:focus-within .drop-menu,.drop.open .drop-menu{display:block}
+.drop-menu a{display:block;padding:12px 14px;border-radius:8px;font-size:15px;font-weight:500;min-height:44px}
+.drop-menu a:hover{background:var(--mint)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;font-size:20px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#eaf6ef 0%,#e2f2e8 55%,#eef7f1 100%);padding:64px 0 72px}
+.crumbs{font-size:15px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.crumbs a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.08;margin:26px 0 18px;color:var(--green);letter-spacing:-.02em;font-weight:800}
+.hero p.sub{font-size:19px;line-height:1.55;color:#2c3a4f;margin:0 0 38px;max-width:900px}
+.search{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #cfdce8;border-radius:12px;padding:0 20px;box-shadow:0 8px 22px rgba(11,61,46,.07);max-width:1080px}
+.search svg{flex:0 0 auto;color:#7d8da3}
+.search input{border:0;outline:0;flex:1;min-width:0;font-size:17px;padding:20px 0;color:var(--ink);background:transparent}
+.search input::placeholder{color:#8a94a6}
+.search .clear{display:none;width:36px;height:36px;border-radius:50%;font-size:18px;color:var(--muted)}
+.search.has .clear{display:block}
+
+/* layout */
+.layout{display:grid;grid-template-columns:300px 1fr;gap:0;align-items:start}
+aside{padding:56px 34px 64px 0;border-right:1px solid var(--line)}
+.cat{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;border-radius:10px;font-size:16.5px;line-height:1.35;min-height:48px;color:#24344d;position:relative}
+.cat .ic{flex:0 0 auto;margin-top:1px;color:#5b6b82}
+.cat:hover{background:#f2f7f4}
+.cat.active{background:var(--mint2);font-weight:700;color:var(--ink)}
+.cat.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--green2)}
+.support-card{margin-top:34px;border:1px solid var(--line);border-radius:14px;padding:22px 20px;background:#fbfcfd}
+.support-card h3{margin:0 0 8px;font-size:17px}
+.support-card p{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:12px 20px;font-weight:650;font-size:15.5px;min-height:46px;border:1px solid transparent}
+.btn-outline{border-color:#c3d0de;background:#fff;width:100%}
+.btn-outline:hover{border-color:var(--green)}
+.btn-dark{background:var(--green);color:#fff}
+.btn-dark:hover{background:var(--green2)}
+.btn-light{border-color:#b9cec2;background:#fff}
+.demo-link{display:block;text-align:center;margin-top:16px;font-size:15px;padding:8px;min-height:40px}
+.demo-link:hover{text-decoration:underline}
+
+main.col{padding:56px 0 72px 52px;min-width:0}
+.col-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.col-head h2{font-size:27px;margin:0;letter-spacing:-.01em}
+.pill{background:#eef2f6;color:#52637a;border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:600}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:22px;background:#fff;overflow:hidden}
+.qa>button{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;text-align:left;padding:26px 28px 8px;min-height:56px}
+.qa h3{margin:0;font-size:20px;line-height:1.35}
+.chev{flex:0 0 auto;margin-top:4px;transition:transform .25s;color:#334155}
+.qa.open .chev{transform:rotate(180deg)}
+.qa .ans{padding:6px 28px 26px;color:#2c3a4f;font-size:16.5px;line-height:1.65}
+.qa .ans p{margin:0}
+.qa .ans a{color:var(--green2);text-decoration:underline;text-underline-offset:3px}
+.qa:not(.open) .ans{color:#43536b}
+mark{background:#fff0b3;padding:0 1px;border-radius:2px}
+.empty{display:none;border:1px dashed #c3d0de;border-radius:14px;padding:36px 28px;text-align:center;color:var(--muted)}
+.empty.show{display:block}
+.empty strong{color:var(--ink);display:block;font-size:18px;margin-bottom:8px}
+.still{margin-top:34px;background:linear-gradient(180deg,#eaf6ef,#e4f3ea);border:1px solid #cfe6d8;border-radius:16px;padding:34px 36px}
+.still h2{margin:0 0 12px;font-size:26px}
+.still p{margin:0 0 24px;color:#2c3a4f;font-size:16.5px;line-height:1.6}
+.still .row{display:flex;gap:14px;flex-wrap:wrap}
+
+/* footer */
+footer{background:#eef2f6;border-top:1px solid var(--line);padding:34px 0 30px;text-align:center}
+.foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:0;font-size:11.5px;letter-spacing:.06em;color:var(--faint);font-weight:600}
+.foot-links a{padding:10px 18px;min-height:36px;display:inline-flex;align-items:center}
+.foot-links a+a{border-left:1px solid #d4dde8}
+.foot-links a:hover{color:var(--green2);text-decoration:underline}
+.foot-rule{border:0;border-top:1px solid #dde5ee;margin:18px auto;max-width:1080px}
+.foot-addr{font-size:12.5px;color:#6b7a8f;line-height:1.7;padding:0 16px}
+.design-note{max-width:1240px;margin:0 auto;padding:18px 28px 26px;font-size:13px;color:var(--faint);line-height:1.65;border-top:1px dashed var(--line);background:#fff}
+.design-note b{color:#52637a}
+
+@media(max-width:920px){
+  .wrap{padding:0 18px}
+  header.site .wrap{min-height:72px}
+  .logo img{height:48px}
+  .burger{display:block}
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 18px;box-shadow:0 18px 30px rgba(15,35,60,.10)}
+  nav.main.show{display:flex}
+  nav.main>a,nav.main .drop>button{width:100%;padding:12px 6px}
+  .drop-menu{position:static;transform:none;box-shadow:none;border:0;border-left:2px solid var(--mint2);border-radius:0;min-width:0;margin-left:10px}
+  .hero{padding:42px 0 48px}
+  .layout{grid-template-columns:1fr}
+  aside{border-right:0;padding:28px 0 6px}
+  .cats{display:flex;flex-wrap:wrap;gap:8px}
+  .cat{width:auto;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px}
+  .cat .ic{display:none}
+  .cat.active::before{display:none}
+  .support-card{display:none}
+  main.col{padding:26px 0 56px}
+  .qa>button{padding:22px 20px 6px}
+  .qa .ans{padding:6px 20px 22px}
+  .still{padding:28px 22px}
+  .still .btn{flex:1 1 100%}
+  .topbar .wrap{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="lang" id="langBox">
+      <button id="langBtn" aria-haspopup="true" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langLabel">English</span><span aria-hidden="true">▾</span>
+      </button>
+      <div class="lang-menu" role="menu">
+        <button data-lang="en" role="menuitemradio" aria-checked="true">English</button>
+        <button data-lang="fr" role="menuitemradio" aria-checked="false">Français</button>
+        <button data-lang="zh" role="menuitemradio" aria-checked="false">简体中文</button>
+      </div>
+    </div>
+    <a class="signin" href="https://veeteetravel.com/login" data-i18n="signin">Sign in</a>
+    <a class="signup" href="https://veeteetravel.com/register" data-i18n="signup">Sign up</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="https://veeteetravel.com/" aria-label="VEETEE home">
+      <img src="data:image/png;base64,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" alt="VEETEE">
+    </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="https://veeteetravel.com/vr">VR</a>
+      <a href="https://veeteetravel.com/blog">Blog</a>
+      <a href="https://veeteetravel.com/trip">Trip</a>
+      <a href="https://veeteetravel.com/company" data-i18n="company">Company</a>
+      <div class="drop" id="solDrop">
+        <button aria-haspopup="true" aria-expanded="false"><span data-i18n="solutions">Solutions</span><span aria-hidden="true">▾</span></button>
+        <div class="drop-menu">
+          <a href="https://veeteetravel.com/solutions/" data-i18n="sol1">Solutions Overview</a>
+          <a href="https://veeteetravel.com/solutions/product-visualization" data-i18n="sol2">Product Visualization</a>
+          <a href="https://veeteetravel.com/solutions/vr-training-maintenance" data-i18n="sol3">VR Training &amp; Maintenance</a>
+          <a href="https://veeteetravel.com/solutions/environmental-compliance-training" data-i18n="sol4">Environmental Compliance Training</a>
+          <a href="https://veeteetravel.com/solutions/dexterous-hand" data-i18n="sol5">Featured Demo: Dexterous Hand</a>
+        </div>
+      </div>
+      <a href="https://veeteetravel.com/pricing" data-i18n="pricing">Pricing</a>
+      <a class="current" href="https://veeteetravel.com/help-center/" aria-current="page" data-i18n="help">Help Center</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="https://veeteetravel.com/" data-i18n="home">Home</a><span aria-hidden="true">/</span><span data-i18n="support">Support</span></div>
+    <h1 data-i18n="h1">Frequently Asked Questions</h1>
+    <p class="sub" data-i18n="sub">Find quick answers about virtual travel, WebXR technology, Single Trip Passes, and enterprise 3D solutions.</p>
+    <label class="search" id="searchBox">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="Search questions, topics, or keywords…" aria-label="Search questions">
+      <button class="clear" id="clearBtn" aria-label="Clear search">✕</button>
+    </label>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <aside>
+    <div class="cats" id="cats" role="list"></div>
+    <div class="support-card">
+      <h3 data-i18n="needHuman">Need human support?</h3>
+      <p data-i18n="needHumanP">Our team in Winnipeg is here to help.</p>
+      <a class="btn btn-outline" href="https://veeteetravel.com/company" data-i18n="contact">Contact Support</a>
+      <a class="demo-link" href="https://veeteetravel.com/solutions/" data-i18n="demo">Book an Enterprise Demo</a>
+    </div>
+  </aside>
+
+  <main class="col">
+    <div class="col-head">
+      <h2 id="catTitle">General &amp; Getting Started</h2>
+      <span class="pill" id="countPill"></span>
+    </div>
+    <div id="qaList"></div>
+    <div class="empty" id="emptyBox">
+      <strong data-i18n="emptyT">No matching questions</strong>
+      <span data-i18n="emptyP">Try a different keyword, or browse a category on the left.</span>
+    </div>
+
+    <section class="still">
+      <h2 data-i18n="stillT">Still have questions?</h2>
+      <p data-i18n="stillP">Can't find what you're looking for? Get in touch with our support team or schedule an enterprise consultation.</p>
+      <div class="row">
+        <a class="btn btn-dark" href="https://veeteetravel.com/company" data-i18n="contact">Contact Support</a>
+        <a class="btn btn-light" href="https://veeteetravel.com/solutions/"><span data-i18n="demo">Book an Enterprise Demo</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="https://veeteetravel.com/help-center/" data-i18n="footHelp">HELP CENTER</a>
+    <a href="https://veeteetravel.com/legal" data-i18n="footLegal">LEGAL</a>
+    <a href="https://veeteetravel.com/legal/privacy-policy" data-i18n="footPrivacy">PRIVACY POLICY</a>
+    <a href="https://veeteetravel.com/legal/terms-of-use" data-i18n="footTerms">TERMS OF USE</a>
+  </nav>
+  <hr class="foot-rule">
+  <div class="foot-addr">
+    30TH FLOOR, 360 MAIN STREET, WINNIPEG, MB, CANADA, R3C 4G1
+    &nbsp;|&nbsp; © 2026 VEETEE Virtual Travel Corporation. All Rights Reserved.
+  </div>
+</footer>
+
+<div class="design-note">
+  <b>设计说明（上站时删除）：</b>本页为 Help Center 设计稿，对应站点路径 <b>help-center/index.html</b>。
+  页眉已移除 FAQ，改为 <b>Help Center</b>（当前页高亮）；页脚新增 <b>HELP CENTER</b> 链接，与 LEGAL / PRIVACY POLICY / TERMS OF USE 并列小灰字。
+  左侧分类与顶部搜索均可过滤右侧问题；问题卡点击展开/收起。链接均指向 veeteetravel.com 正式路径，上站前请核对 Solutions 子页与 help-center 的实际 slug。
+</div>
+
+<script>
+var I18N = {
+en:{signin:"Sign in",signup:"Sign up",company:"Company",solutions:"Solutions",pricing:"Pricing",help:"Help Center",
+sol1:"Solutions Overview",sol2:"Product Visualization",sol3:"VR Training & Maintenance",sol4:"Environmental Compliance Training",sol5:"Featured Demo: Dexterous Hand",
+home:"Home",support:"Support",h1:"Frequently Asked Questions",
+sub:"Find quick answers about virtual travel, WebXR technology, Single Trip Passes, and enterprise 3D solutions.",
+searchPh:"Search questions, topics, or keywords…",
+needHuman:"Need human support?",needHumanP:"Our team in Winnipeg is here to help.",
+contact:"Contact Support",demo:"Book an Enterprise Demo",
+stillT:"Still have questions?",stillP:"Can't find what you're looking for? Get in touch with our support team or schedule an enterprise consultation.",
+emptyT:"No matching questions",emptyP:"Try a different keyword, or browse a category on the left.",
+footHelp:"HELP CENTER",footLegal:"LEGAL",footPrivacy:"PRIVACY POLICY",footTerms:"TERMS OF USE",
+questions:function(n){return n+(n===1?" Question":" Questions")},
+cats:{all:"All Questions",general:"General & Getting Started",passes:"Virtual Travel & Single Trip Passes",webxr:"WebXR & VR Technology",enterprise:"Enterprise & Custom 3D Solutions",billing:"Billing, Security & Privacy"}},
+fr:{signin:"Se connecter",signup:"S'inscrire",company:"Entreprise",solutions:"Solutions",pricing:"Tarifs",help:"Centre d'aide",
+sol1:"Aperçu des solutions",sol2:"Visualisation de produits",sol3:"Formation et maintenance VR",sol4:"Formation en conformité environnementale",sol5:"Démo vedette : main dextre",
+home:"Accueil",support:"Assistance",h1:"Questions fréquentes",
+sub:"Trouvez des réponses rapides sur le voyage virtuel, la technologie WebXR, les laissez-passer Single Trip et les solutions 3D pour entreprises.",
+searchPh:"Rechercher des questions, sujets ou mots-clés…",
+needHuman:"Besoin d'aide humaine ?",needHumanP:"Notre équipe à Winnipeg est là pour vous aider.",
+contact:"Contacter l'assistance",demo:"Réserver une démo entreprise",
+stillT:"Vous avez encore des questions ?",stillP:"Vous ne trouvez pas ce que vous cherchez ? Contactez notre équipe d'assistance ou planifiez une consultation entreprise.",
+emptyT:"Aucune question correspondante",emptyP:"Essayez un autre mot-clé ou parcourez une catégorie à gauche.",
+footHelp:"CENTRE D'AIDE",footLegal:"MENTIONS LÉGALES",footPrivacy:"POLITIQUE DE CONFIDENTIALITÉ",footTerms:"CONDITIONS D'UTILISATION",
+questions:function(n){return n+(n===1?" question":" questions")},
+cats:{all:"Toutes les questions",general:"Général et premiers pas",passes:"Voyage virtuel et laissez-passer Single Trip",webxr:"WebXR et technologie VR",enterprise:"Solutions 3D entreprise et sur mesure",billing:"Facturation, sécurité et confidentialité"}},
+zh:{signin:"登录",signup:"注册",company:"公司",solutions:"解决方案",pricing:"定价",help:"帮助中心",
+sol1:"解决方案总览",sol2:"产品可视化",sol3:"VR 培训与维护",sol4:"环境合规培训",sol5:"精选演示：灵巧手",
+home:"首页",support:"支持",h1:"常见问题",
+sub:"快速查找关于虚拟旅行、WebXR 技术、Single Trip Pass 单次行程通票与企业 3D 解决方案的答案。",
+searchPh:"搜索问题、主题或关键词…",
+needHuman:"需要人工支持？",needHumanP:"我们在温尼伯的团队随时为您提供帮助。",
+contact:"联系支持",demo:"预约企业演示",
+stillT:"还有其他问题？",stillP:"找不到您需要的内容？请联系我们的支持团队，或预约一次企业咨询。",
+emptyT:"没有匹配的问题",emptyP:"请换一个关键词，或浏览左侧分类。",
+footHelp:"帮助中心",footLegal:"法律",footPrivacy:"隐私政策",footTerms:"使用条款",
+questions:function(n){return n+" 个问题"},
+cats:{all:"全部问题",general:"通用与入门",passes:"虚拟旅行与 Single Trip Pass",webxr:"WebXR 与 VR 技术",enterprise:"企业与定制 3D 解决方案",billing:"账单、安全与隐私"}}
+};
+
+var CATS = ["all","general","passes","webxr","enterprise","billing"];
+var CAT_ICONS = {
+all:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+general:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14M12 17.2h.01"/></svg>',
+passes:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+webxr:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>',
+enterprise:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v2M3 13h18"/></svg>',
+billing:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+
+var QA = [
+{cats:["general","webxr"],
+ q:{en:"What is VEETEE Virtual Travel and WebXR?",fr:"Qu'est-ce que VEETEE Virtual Travel et WebXR ?",zh:"什么是 VEETEE Virtual Travel 与 WebXR？"},
+ a:{en:"VEETEE is a Canadian spatial computing platform that lets you explore destinations and industrial assets directly in your web browser. Using WebXR technology, you can experience fully interactive 3D environments on your phone, laptop, or VR headset without installing any apps or software.",
+    fr:"VEETEE est une plateforme canadienne d'informatique spatiale qui vous permet d'explorer des destinations et des actifs industriels directement dans votre navigateur Web. Grâce à la technologie WebXR, vous pouvez découvrir des environnements 3D entièrement interactifs sur votre téléphone, votre ordinateur portable ou votre casque VR, sans installer d'application ni de logiciel.",
+    zh:"VEETEE 是加拿大空间计算平台，让您直接在浏览器中探索目的地与工业资产。借助 WebXR 技术，您可以在手机、笔记本电脑或 VR 头显上体验完全交互的 3D 环境，无需安装任何应用或软件。"}},
+{cats:["general","webxr"],
+ q:{en:"Do I need a VR headset to experience VEETEE?",fr:"Ai-je besoin d'un casque VR pour utiliser VEETEE ?",zh:"体验 VEETEE 需要 VR 头显吗？"},
+ a:{en:"No. VEETEE is browser-native. It works seamlessly on PCs, smartphones, and tablets — just open the link and start exploring. If you do have a VR headset, WebXR lets you step into the same scenes immersively, with no separate app to install.",
+    fr:"Non. VEETEE fonctionne directement dans le navigateur, sur PC, téléphone intelligent et tablette : ouvrez simplement le lien et commencez à explorer. Si vous avez un casque VR, WebXR vous permet d'entrer dans les mêmes scènes de façon immersive, sans application distincte à installer.",
+    zh:"不需要。VEETEE 原生运行于浏览器，在电脑、智能手机和平板上均可流畅使用——打开链接即可开始探索。如果您有 VR 头显，WebXR 也能让您沉浸式进入同一场景，无需另装应用。"}},
+{cats:["general","passes","billing"],
+ q:{en:"How do the Single Trip Passes work?",fr:"Comment fonctionnent les laissez-passer Single Trip ?",zh:"Single Trip Pass 单次行程通票如何运作？"},
+ a:{en:"Single Trip Passes are one-time CAD payments (30, 60, or 90 days) with no auto-renewal. Choose the pass length that matches your trip on the <a href='https://veeteetravel.com/pricing'>Pricing page</a>, and your access runs for that period — when it ends, it simply ends. Nothing is charged again unless you buy another pass.",
+    fr:"Les laissez-passer Single Trip sont des paiements uniques en dollars canadiens (30, 60 ou 90 jours), sans renouvellement automatique. Choisissez la durée qui correspond à votre voyage sur la <a href='https://veeteetravel.com/pricing'>page des tarifs</a> : votre accès dure pendant cette période, puis prend fin. Aucun autre montant n'est facturé, sauf si vous achetez un autre laissez-passer.",
+    zh:"Single Trip Pass 为一次性加元付款（30、60 或 90 天），不会自动续费。在<a href='https://veeteetravel.com/pricing'>定价页</a>选择与行程匹配的时长即可，访问权限在该期间内有效，到期即结束；除非您再次购买，否则不会再产生任何扣款。"}},
+{cats:["general","enterprise"],
+ q:{en:"What kind of custom solutions does VEETEE offer for enterprises?",fr:"Quelles solutions sur mesure VEETEE offre-t-elle aux entreprises ?",zh:"VEETEE 为企业提供哪些定制解决方案？"},
+ a:{en:"We provide CAD-to-WebXR 3D pipelines, interactive robotics and machinery simulations, product visualization, and VR training for operations, maintenance, and environmental compliance. See the <a href='https://veeteetravel.com/solutions/'>Solutions overview</a>, or book an enterprise demo to discuss your assets and use case.",
+    fr:"Nous offrons des pipelines 3D CAD-vers-WebXR, des simulations interactives de robotique et de machinerie, la visualisation de produits et la formation VR pour les opérations, la maintenance et la conformité environnementale. Consultez <a href='https://veeteetravel.com/solutions/'>l'aperçu des solutions</a> ou réservez une démo entreprise pour discuter de vos actifs et de votre cas d'usage.",
+    zh:"我们提供 CAD 到 WebXR 的 3D 管线、交互式机器人与机械仿真、产品可视化，以及面向运营、维护与环境合规的 VR 培训。请查看<a href='https://veeteetravel.com/solutions/'>解决方案总览</a>，或预约企业演示，讨论您的资产与应用场景。"}},
+{cats:["general","billing"],
+ q:{en:"Is my personal data protected under Canadian law?",fr:"Mes données personnelles sont-elles protégées par la loi canadienne ?",zh:"我的个人数据受加拿大法律保护吗？"},
+ a:{en:"Yes. VEETEE is fully compliant with Canada's PIPEDA regulations. See our <a href='https://veeteetravel.com/legal/privacy-policy'>Privacy Policy</a> for what we collect, why, and the choices you have, and our <a href='https://veeteetravel.com/legal/terms-of-use'>Terms of Use</a> for the full terms.",
+    fr:"Oui. VEETEE respecte entièrement la LPRPDE du Canada. Consultez notre <a href='https://veeteetravel.com/legal/privacy-policy'>politique de confidentialité</a> pour savoir ce que nous recueillons, pourquoi, et les choix qui s'offrent à vous, ainsi que nos <a href='https://veeteetravel.com/legal/terms-of-use'>conditions d'utilisation</a> pour l'ensemble des modalités.",
+    zh:"是的。VEETEE 完全遵循加拿大的 PIPEDA 法规。关于我们收集什么、为何收集以及您拥有的选择，请参阅<a href='https://veeteetravel.com/legal/privacy-policy'>隐私政策</a>；完整条款见<a href='https://veeteetravel.com/legal/terms-of-use'>使用条款</a>。"}},
+{cats:["general","passes"],
+ q:{en:"Can I use VEETEE offline during an actual trip?",fr:"Puis-je utiliser VEETEE hors ligne pendant un voyage réel ?",zh:"实际出行时可以离线使用 VEETEE 吗？"},
+ a:{en:"Pro and Single Trip Pass holders can download select trail previews and itinerary data ahead of time, so key route information stays available on the road even without a connection. Full interactive 3D scenes stream best with an internet connection, so we recommend previewing your destinations before you leave.",
+    fr:"Les détenteurs d'un abonnement Pro ou d'un laissez-passer Single Trip peuvent télécharger à l'avance certains aperçus de sentiers et données d'itinéraire, afin que l'information essentielle reste disponible en route, même sans connexion. Les scènes 3D interactives complètes se diffusent mieux avec une connexion Internet : nous recommandons donc de prévisualiser vos destinations avant le départ.",
+    zh:"Pro 与 Single Trip Pass 持有者可提前下载选定的步道预览与行程数据，即使在路上没有网络，关键路线信息也可随时查看。完整的交互式 3D 场景在有网络时流式体验最佳，建议出发前先预览您的目的地。"}}
+];
+
+var lang = "en", activeCat = "general", query = "", openIdx = 0;
+var catsEl = document.getElementById("cats"), listEl = document.getElementById("qaList");
+
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hi(text){
+  if(!query) return text;
+  var i = text.toLowerCase().indexOf(query.toLowerCase());
+  if(i<0) return text;
+  return text.slice(0,i)+"<mark>"+text.slice(i,i+query.length)+"</mark>"+hi(text.slice(i+query.length));
+}
+function visible(){
+  return QA.map(function(item,idx){return {item:item,idx:idx}}).filter(function(x){
+    var inCat = activeCat==="all" || x.item.cats.indexOf(activeCat)>=0;
+    if(!inCat) return false;
+    if(!query) return true;
+    var hay = (x.item.q[lang]+" "+x.item.a[lang].replace(/<[^>]+>/g,"")).toLowerCase();
+    return hay.indexOf(query.toLowerCase())>=0;
+  });
+}
+function renderCats(){
+  catsEl.innerHTML = CATS.map(function(c){
+    return '<button class="cat'+(c===activeCat?" active":"")+'" data-cat="'+c+'" aria-pressed="'+(c===activeCat)+'"><span class="ic">'+CAT_ICONS[c]+'</span><span>'+esc(I18N[lang].cats[c])+'</span></button>';
+  }).join("");
+  catsEl.querySelectorAll(".cat").forEach(function(b){
+    b.addEventListener("click",function(){activeCat=b.dataset.cat;render();});
+  });
+}
+function render(){
+  renderCats();
+  document.getElementById("catTitle").textContent = I18N[lang].cats[activeCat];
+  var vis = visible();
+  document.getElementById("countPill").textContent = I18N[lang].questions(vis.length);
+  document.getElementById("emptyBox").className = "empty"+(vis.length?"":" show");
+  listEl.innerHTML = vis.map(function(x){
+    var open = x.idx===openIdx || !!query;
+    var plain = x.item.a[lang].replace(/<[^>]+>/g,"");
+    var snippet = plain.length>150 ? plain.slice(0,150).replace(/\s+\S*$/,"")+"…" : plain;
+    var body = open ? x.item.a[lang] : esc(snippet);
+    return '<article class="qa'+(open?" open":"")+'">'
+      +'<button aria-expanded="'+open+'" data-idx="'+x.idx+'"><h3>'+hi(esc(x.item.q[lang]))+'</h3>'
+      +'<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 9 7 7 7-7"/></svg></button>'
+      +'<div class="ans"><p>'+body+'</p></div></article>';
+  }).join("");
+  listEl.querySelectorAll(".qa>button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var idx = +b.dataset.idx;
+      openIdx = (openIdx===idx && !query) ? -1 : idx;
+      render();
+    });
+  });
+}
+function applyLang(){
+  document.documentElement.lang = lang==="zh"?"zh-CN":lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.dataset.i18n; if(I18N[lang][k]) el.textContent = I18N[lang][k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder = I18N[lang][el.dataset.i18nPh]; });
+  document.getElementById("langLabel").textContent = lang==="en"?"English":lang==="fr"?"Français":"简体中文";
+  document.querySelectorAll(".lang-menu button").forEach(function(b){
+    b.setAttribute("aria-checked", b.dataset.lang===lang ? "true":"false");
+  });
+  render();
+}
+
+/* language menu */
+var langBox=document.getElementById("langBox"), langBtn=document.getElementById("langBtn");
+langBtn.addEventListener("click",function(e){e.stopPropagation();var o=langBox.classList.toggle("open");langBtn.setAttribute("aria-expanded",o);});
+document.addEventListener("click",function(){langBox.classList.remove("open");langBtn.setAttribute("aria-expanded","false");});
+document.querySelectorAll(".lang-menu button").forEach(function(b){
+  b.addEventListener("click",function(){lang=b.dataset.lang;applyLang();});
+});
+
+/* solutions dropdown (touch) */
+var solDrop=document.getElementById("solDrop");
+solDrop.querySelector("button").addEventListener("click",function(){
+  var o=solDrop.classList.toggle("open");this.setAttribute("aria-expanded",o);
+});
+
+/* mobile nav */
+var burger=document.getElementById("burger"), mainNav=document.getElementById("mainNav");
+burger.addEventListener("click",function(){
+  var o=mainNav.classList.toggle("show");burger.setAttribute("aria-expanded",o);
+});
+
+/* search */
+var input=document.getElementById("searchInput"), searchBox=document.getElementById("searchBox");
+input.addEventListener("input",function(){
+  query=input.value.trim();
+  searchBox.classList.toggle("has",!!query);
+  render();
+});
+document.getElementById("clearBtn").addEventListener("click",function(){
+  input.value="";query="";searchBox.classList.remove("has");render();input.focus();
+});
+
+applyLang();
+</script>
+</body>
+</html>
