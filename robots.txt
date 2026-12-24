@@ -1,0 +1,27 @@
+# VEETEE Virtual Travel Corporation - robots.txt
+# https://veeteetravel.com/robots.txt
+
+User-agent: *
+Allow: /
+
+# Disallow private or non-indexable paths (adjust to match your routing)
+Disallow: /api/
+Disallow: /admin/
+Disallow: /signin
+Disallow: /signup
+Disallow: /account/
+
+# Explicitly allow major AI search & answer engine crawlers (SpatialGEO / GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://veeteetravel.com/sitemap.xml
