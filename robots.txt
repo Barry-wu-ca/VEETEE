@@ -7,8 +7,8 @@ Allow: /
 # Disallow private or non-indexable paths (adjust to match your routing)
 Disallow: /api/
 Disallow: /admin/
-Disallow: /signin
-Disallow: /signup
+Disallow: /login
+Disallow: /register
 Disallow: /account/
 
 # Explicitly allow major AI search & answer engine crawlers (SpatialGEO / GEO)
